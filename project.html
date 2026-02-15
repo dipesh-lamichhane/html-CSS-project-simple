@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web page design</title>
+    <style color: black;>
+        body {
+            display: flex;
+            justify-content: center;
+            margin: auto;
+            background-color: gray;
+            padding: 0%;
+            box-sizing: border-box;
+        }
+
+        .bank-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            margin: auto;
+            box-sizing: border-box;
+        }
+
+        .bank-text {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            left: 50%;
+            top: 3%;
+            white-space: nowrap;
+            background-color: red;
+
+
+        }
+
+        .bank {
+            width: 100%;
+            margin-top: 50%;
+
+        }
+
+
+
+        .money {
+            position: absolute;
+            top: -30px;
+            left: 50px;
+            color: green;
+            font-weight: bold;
+            font-size: 40px;
+            animation: fall 2s ease-out forwards;
+        }
+
+
+
+        @keyframes fall {
+            0% {
+                transform: translatey(0px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translatey(700px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .atm-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 40%;
+            size: 400px;
+        }
+
+        .atm {
+            max-width: fit-content;
+            height: auto;
+        }
+
+        .dollar {
+            position: absolute;
+            top: 230px;
+            left: 330px;
+            font-size: 40px;
+            animation: dollarX 3s linear forwards;
+
+        }
+
+        @keyframes dollarX {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateX(120px);
+                opacity: 0;
+            }
+        }
+
+        .atm-text {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            left: 50%;
+            top: 130%;
+            white-space: nowrap;
+            background-color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="bank-container">
+        <h1 class="bank-text" style="color: rgb(0, 255, 76);">DIPU BANK LIMITED</h1>
+        <h2 class="atm-text" style="color: rgb(0, 255, 76);">Atm Machine</h2>
+        <img style="color: blueviolet;" src="dd.png" alt="bank" class="bank" ;>
+        <div class="atm-wrapper">
+            <img class="atm" src="atm.png" alt="atm machine">
+        </div>
+
+    </div>
+
+
+
+    <script>
+        const bank =
+            document.querySelector('.bank-container');
+        function createMoney() {
+            const money =
+                document.createElement('div');
+            money.classList.add('money');
+            money.style.left = Math.random() *
+                (bank.clientWidth - 20) + "px";
+
+            money.innerText = "💵$💵";
+            bank.appendChild(money);
+
+            money.addEventListener('animationed', () => {
+                money.remove();
+            });
+
+
+        }
+
+        // Generate money every 200ms
+        setInterval(createMoney, 150);
+    </script>
+
+    <script>
+        const atm =
+            document.querySelector('.atm-wrapper');
+
+        function createDollar() {
+            const dollar =
+                document.createElement('div');
+            dollar.classList.add('dollar');
+            dollar.innerText = "💵💵";
+            atm.appendChild(dollar);
+
+            dollar.addEventListener('animationed', () => {
+                dollar.remove();
+            });
+        }
+
+        setInterval(createDollar, 150);
+    </script>
+
+</body>
+
+</html>
